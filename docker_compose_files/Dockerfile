@@ -1,7 +1,5 @@
 FROM node:18-alpine
 WORKDIR /app
-COPY package-lock.json ./
-RUN npm install || true
 COPY core/application/app.js ./
 COPY core/application/app.ts ./
 COPY core/application/agent ./agent

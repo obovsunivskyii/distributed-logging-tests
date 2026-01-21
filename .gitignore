@@ -3,6 +3,7 @@
 node_modules/
 
 test-results/
+test-results.json
 playwright-report/
 playwright/.cache/
 
