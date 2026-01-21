@@ -79,6 +79,15 @@ async function globalSetup() {
   execSync('sleep 5');
   console.log('');
 
+  console.log('Debug: Checking container logs...');
+  console.log('\n=== Agent logs ===');
+  exec('docker logs agent 2>&1 | tail -20', { ignoreError: true });
+  console.log('\n=== Target 1 logs ===');
+  exec('docker logs target_1 2>&1 | tail -20', { ignoreError: true });
+  console.log('\n=== Target 2 logs ===');
+  exec('docker logs target_2 2>&1 | tail -20', { ignoreError: true });
+  console.log('');
+
   console.log('Step 6: Copying files from containers...');
   console.log(`Destination: ${TEST_DIR}`);
 
