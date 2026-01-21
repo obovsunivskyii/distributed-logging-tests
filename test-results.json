@@ -1,0 +1,529 @@
+{
+  "config": {
+    "configFile": "/Users/oleksii/Documents/repos/distributed-logging-tests/playwright.config.js",
+    "rootDir": "/Users/oleksii/Documents/repos/distributed-logging-tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/Users/oleksii/Documents/repos/distributed-logging-tests/setup.js",
+    "globalTeardown": "/Users/oleksii/Documents/repos/distributed-logging-tests/teardown.js",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/Users/oleksii/Documents/repos/distributed-logging-tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/oleksii/Documents/repos/distributed-logging-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.js"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.57.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "validate.spec.js",
+      "file": "validate.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Data Distribution Validation Tests",
+          "file": "validate.spec.js",
+          "line": 17,
+          "column": 6,
+          "specs": [],
+          "suites": [
+            {
+              "title": "Smoke Tests",
+              "file": "validate.spec.js",
+              "line": 27,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "Target 1 events file should exist",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "\nTest directory: ./tmp/project\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-01-21T19:01:29.840Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "7ef0114a05622cba669e-5ce8d71433012fd2f198",
+                  "file": "validate.spec.js",
+                  "line": 29,
+                  "column": 5
+                },
+                {
+                  "title": "Target 2 events file should exist",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 0,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-01-21T19:01:29.854Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "7ef0114a05622cba669e-92029c513dd989834d6c",
+                  "file": "validate.spec.js",
+                  "line": 33,
+                  "column": 5
+                },
+                {
+                  "title": "Both files should not be empty",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 0,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-01-21T19:01:29.864Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "7ef0114a05622cba669e-a3fc32173e9fabda050c",
+                  "file": "validate.spec.js",
+                  "line": 37,
+                  "column": 5
+                },
+                {
+                  "title": "Files should have reasonable size (> 10MB)",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 0,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "\nFile Sizes: Target 1 13.29 MB | Target 2 13.31 MB\n\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-01-21T19:01:29.868Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "7ef0114a05622cba669e-b521f140e88fee1aa197",
+                  "file": "validate.spec.js",
+                  "line": 48,
+                  "column": 5
+                }
+              ]
+            },
+            {
+              "title": "Data Volume Tests",
+              "file": "validate.spec.js",
+              "line": 66,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "Total lines should be ~1,000,000 (±0.5% tolerance)",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 10,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "\nLine Count: 1,000,000 / 1,000,000 (0.000% diff)\n\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-01-21T19:01:29.873Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "7ef0114a05622cba669e-ecae91cf49fd7ad2c272",
+                  "file": "validate.spec.js",
+                  "line": 81,
+                  "column": 5
+                },
+                {
+                  "title": "Distribution should be balanced (10% - 90%)",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 1,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "\nDistribution: Target 1 49.94% | Target 2 50.06%\n\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-01-21T19:01:29.950Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "7ef0114a05622cba669e-65e6a5f759d8807058a5",
+                  "file": "validate.spec.js",
+                  "line": 95,
+                  "column": 5
+                }
+              ]
+            },
+            {
+              "title": "Data Quality Tests",
+              "file": "validate.spec.js",
+              "line": 109,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "First 1000 lines should match expected format",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 32,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "\nFormat Validation (sample 1000): 1000 valid (100.00%), 0 invalid\n\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-01-21T19:01:29.956Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "7ef0114a05622cba669e-f0151f30c58ed9e4f452",
+                  "file": "validate.spec.js",
+                  "line": 111,
+                  "column": 5
+                },
+                {
+                  "title": "Event numbers should be valid integers in range 1-1,000,000",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 33,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "\nEvent Number Validation (sample 200): 200 valid, 0 out of range\n\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-01-21T19:01:29.995Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "7ef0114a05622cba669e-36ec3409e0a4c57c8383",
+                  "file": "validate.spec.js",
+                  "line": 140,
+                  "column": 5
+                }
+              ]
+            },
+            {
+              "title": "Data Integrity Analysis",
+              "file": "validate.spec.js",
+              "line": 173,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "Completeness and uniqueness analysis (with tolerance)",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 135,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "\nExtracting event numbers (~30 seconds)...\n\n"
+                            },
+                            {
+                              "text": "\nData Integrity Analysis:\n"
+                            },
+                            {
+                              "text": "  Extracted: 999,999 | Expected: 1,000,000\n"
+                            },
+                            {
+                              "text": "  Unique: 999,989 | Duplicates: 10 (0.001%)\n"
+                            },
+                            {
+                              "text": "  Missing: 11 (0.001%) | Range: 1-1000000\n"
+                            },
+                            {
+                              "text": "  Result: Duplicates PASS (0.001%), Missing PASS (0.001%)\n\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-01-21T19:01:30.032Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "7ef0114a05622cba669e-c6bda40dbcfb2abb1674",
+                  "file": "validate.spec.js",
+                  "line": 187,
+                  "column": 5
+                }
+              ]
+            },
+            {
+              "title": "TCP Block Behavior Analysis",
+              "file": "validate.spec.js",
+              "line": 238,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "TCP block splitting analysis (informational)",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "",
+                      "projectName": "",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 57,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "\nTCP Block Splitting (sample 1000 lines):\n"
+                            },
+                            {
+                              "text": "  Target 1: 999 complete, 0 truncated\n"
+                            },
+                            {
+                              "text": "  Target 2: 1000 complete, 0 truncated\n\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-01-21T19:01:30.317Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "7ef0114a05622cba669e-59293003db8594e6594b",
+                  "file": "validate.spec.js",
+                  "line": 240,
+                  "column": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-01-21T19:00:35.520Z",
+    "duration": 57683.977,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

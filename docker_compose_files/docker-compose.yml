@@ -1,0 +1,76 @@
+services:
+  target_1:
+    build:
+      context: ..
+      dockerfile: docker_compose_files/Dockerfile
+    container_name: target_1
+    hostname: target_1
+    command: ["node", "app.js", "target_1"]
+
+    networks:
+      - app_network
+
+    healthcheck:
+      test: ["CMD", "sh", "-c", "netstat -an | grep 9997 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  target_2:
+    build:
+      context: ..
+      dockerfile: docker_compose_files/Dockerfile
+    container_name: target_2
+    hostname: target_2
+    command: ["node", "app.js", "target_2"]
+
+    networks:
+      - app_network
+
+    healthcheck:
+      test: ["CMD", "sh", "-c", "netstat -an | grep 9997 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  splitter:
+    build:
+      context: ..
+      dockerfile: docker_compose_files/Dockerfile
+    container_name: splitter
+    hostname: splitter
+    command: ["node", "app.js", "splitter"]
+
+    depends_on:
+      target_1:
+        condition: service_healthy
+      target_2:
+        condition: service_healthy
+
+    networks:
+      - app_network
+
+    healthcheck:
+      test: ["CMD", "sh", "-c", "netstat -an | grep 9997 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  agent:
+    build:
+      context: ..
+      dockerfile: docker_compose_files/Dockerfile
+    container_name: agent
+    hostname: agent
+    command: ["node", "app.js", "agent"]
+
+    depends_on:
+      splitter:
+        condition: service_healthy
+
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    driver: bridge
