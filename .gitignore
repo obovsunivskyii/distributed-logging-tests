@@ -15,4 +15,5 @@ playwright/.cache/
 .DS_Store
 Thumbs.db
 
+!core/application/agent/inputs/large_1M_events.log
 *.log
